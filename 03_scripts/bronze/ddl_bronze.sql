@@ -11,6 +11,9 @@
 ===============================================================================
 */
 
+USE DataWareHouse;
+GO
+
 /* ------------------------------------------------
    CRM Source Tables
    ------------------------------------------------ */
@@ -24,8 +27,8 @@ CREATE TABLE bronze.crm_cust_info (
     cst_key             NVARCHAR(50),
     cst_first_name      NVARCHAR(50),
     cst_last_name       NVARCHAR(50),
-    cst_material_status VARCHAR(1),
-    cst_gndr            VARCHAR(1),
+    cst_material_status VARCHAR(50),
+    cst_gndr            VARCHAR(50),
     cst_created_date    DATE
 );
 GO
@@ -39,7 +42,7 @@ CREATE TABLE bronze.crm_prd_info (
     prd_key     NVARCHAR(50),
     prd_nm      NVARCHAR(100),
     prd_cost    DECIMAL(10,2),
-    prd_line    VARCHAR(10),
+    prd_line    VARCHAR(50),
     prd_start_dt DATE,
     prd_end_dt  DATE
 );
@@ -95,6 +98,6 @@ CREATE TABLE bronze.erp_px_cat_g1v2 (
     ID           NVARCHAR(50),
     CAT          NVARCHAR(50),
     SUBCAT       NVARCHAR(50),
-    MAINTENANCE  VARCHAR(3)
+    MAINTENANCE  VARCHAR(10)
 );
 GO
