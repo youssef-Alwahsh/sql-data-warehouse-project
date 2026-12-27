@@ -58,7 +58,7 @@ BEGIN
             cst_first_name,
             cst_last_name,
             cst_gndr,
-            cst_material_status,
+            cst_marital_status,
             cst_created_date
         )
         SELECT
@@ -71,11 +71,11 @@ BEGIN
                 WHEN 'F' THEN 'Female'
                 ELSE 'N/A'
             END AS cst_gndr,
-            CASE UPPER(TRIM(cst_material_status))
+            CASE UPPER(TRIM(cst_marital_status))
                 WHEN 'S' THEN 'Single'
                 WHEN 'M' THEN 'Married'
                 ELSE 'N/A'
-            END AS cst_material_status,
+            END AS cst_marital_status,
             cst_created_date
         FROM (
             SELECT *,

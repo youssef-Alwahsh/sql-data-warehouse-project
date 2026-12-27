@@ -27,7 +27,7 @@ CREATE TABLE bronze.crm_cust_info (
     cst_key             NVARCHAR(50),
     cst_first_name      NVARCHAR(50),
     cst_last_name       NVARCHAR(50),
-    cst_material_status VARCHAR(50),
+    cst_marital_status VARCHAR(50),
     cst_gndr            VARCHAR(50),
     cst_created_date    DATE
 );
