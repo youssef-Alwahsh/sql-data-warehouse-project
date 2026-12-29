@@ -3,24 +3,24 @@
 Quality Checks
 ===============================================================================
 Script Purpose:
-    This script performs quality checks to validate the integrity, consistency,
-    and accuracy of the Gold Layer. These checks ensure:
-    - Uniqueness of surrogate keys in dimension tables.
-    - Referential integrity between fact and dimension tables.
-    - Validation of relationships in the data model for analytical purposes.
+    Validate the integrity of the Gold layer by checking dimension key
+    uniqueness and fact-to-dimension relationships.
 
 Usage Notes:
-    - Investigate and resolve any discrepancies found during the checks.
+    - Run after loading the Gold layer.
+    - Investigate all result rows, unless otherwise noted.
 ===============================================================================
 */
 USE DataWareHouse;
-Go
+GO
 
 -- ====================================================================
--- Checking 'gold.dim_customers'
+-- Checking gold.dim_customers
 -- ====================================================================
--- Check for Uniqueness of Customer Key in gold.dim_customers
--- Expectation: No results
+
+-- Check that each customer surrogate key is unique.
+-- Duplicate keys can cause one customer to be represented by multiple records.
+-- Expectation: No results.
 SELECT
     customer_key,
     COUNT(*)
@@ -29,10 +29,12 @@ GROUP BY customer_key
 HAVING COUNT(*) > 1
 
 -- ====================================================================
--- Checking 'gold.dim_products'
+-- Checking gold.dim_products
 -- ====================================================================
--- Check for Uniqueness of Product Key in gold.dim_products
--- Expectation: No results
+
+-- Check that each product surrogate key is unique.
+-- Duplicate keys can cause one product to be represented by multiple records.
+-- Expectation: No results.
 SELECT
     product_key,
     COUNT(*) AS duplicate_count
@@ -41,9 +43,12 @@ GROUP BY product_key
 HAVING COUNT(*) > 1;
 
 -- =============================================================================
--- Create Fact Table: gold.fact_sales
+-- Checking gold.fact_sales
 -- =============================================================================
--- Check the data model connectivity between fact and dimensions
+
+-- Check whether sales facts reference existing customer and product dimensions.
+-- Orphaned fact records indicate broken foreign-key relationships.
+-- Expectation: No results.
 SELECT *
 FROM gold.fact_sales fs
 LEFT JOIN gold.dim_customers dc

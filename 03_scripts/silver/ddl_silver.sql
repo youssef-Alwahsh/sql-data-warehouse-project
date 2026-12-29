@@ -3,11 +3,13 @@
   Silver Layer DDL
 ===============================================================================
   Purpose:
-    Create landing tables that preserve source-system data with minimal
-    transformation so it can be traced back to the original CRM and ERP exports.
+    Define standardized Silver layer structures for cleaned CRM and ERP source
+    data. These tables preserve source-system column names for traceability
+    and provide the schema for subsequent transformation into the Gold layer.
 
   Warning:
-    Existing silver tables are recreated and their data is removed.
+    This script drops and recreates the existing Silver tables. All data
+    currently stored in those tables is permanently removed.
 ===============================================================================
 */
 
@@ -15,8 +17,9 @@ USE DataWareHouse;
 GO
 
 /* ------------------------------------------------
-   CRM Source Tables
+   CRM Source Structures
    ------------------------------------------------ */
+-- Define the customer, product, and sales-detail schemas loaded from CRM exports.
 IF OBJECT_ID('silver.crm_cust_info', 'U') IS NOT NULL
     DROP TABLE silver.crm_cust_info;
 GO
@@ -69,8 +72,9 @@ CREATE TABLE silver.crm_sales_details (
 GO
 
 /* ------------------------------------------------
-   ERP Source Tables
+   ERP Source Structures
    ------------------------------------------------ */
+-- Define the customer, location, and product-category schemas loaded from ERP exports.
 IF OBJECT_ID('silver.erp_cust_az12', 'U') IS NOT NULL
     DROP TABLE silver.erp_cust_az12;
 GO
