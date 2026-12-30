@@ -327,8 +327,8 @@ SELECT
 
     -- Classify product revenue performance using the established thresholds.
     CASE
-        WHEN total_sales < 50000 THEN 'Low-Performance'
-        WHEN total_sales < 10000 THEN 'Mid-Range'
+        WHEN total_sales < 10000 THEN 'Low-Performance'
+        WHEN total_sales < 50000 THEN 'Mid-Range'
         ELSE 'High-Performance'
     END AS price_category,
 
